@@ -1,16 +1,20 @@
-# Importa as classes principais da CrewAI e o módulo para o modelo do Google.
+# Importa as dependências necessárias para configurar o ambiente e a equipe de agentes.
 from langchain_google_genai import ChatGoogleGenerativeAI
 from crewai import Agent, Task, Crew, Process, LLM
 import os
+from dotenv import load_dotenv
 
-# Define a chave da API do Google.
-os.environ["GOOGLE_API"] = "AIzaSyCOQ9mz2iJv6Yo1YPx0okQR3D-bZLP0z04"
+load_dotenv()
+
+# ✨ LÊ A CHAVE DO AMBIENTE DE FORMA SEGURA
+google_api_key = os.getenv("GOOGLE_API_KEY")
+
 
 # Configura o modelo Gemini para ser usado pelos agentes.
 llm = LLM(model='gemini/gemini-2.0-flash-lite', 
     verbose=True, 
     temperature=0.4,
-    api_key = os.environ["GOOGLE_API"]
+    api_key = google_api_key 
     )
 
 # Agente 1: Pesquisa os dados de mercado e notícias da empresa.
